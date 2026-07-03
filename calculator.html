@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="backdrop backdrop-a"></div>
+    <div class="backdrop backdrop-b"></div>
+
+    <main class="calculator-shell">
+        <section class="calculator">
+            <div class="display">
+                <div class="display-meta">
+                    <span class="brand">Aurora Calculator</span>
+                    <div class="status-pills">
+                        <span class="pill pill-muted" id="angleMode">DEG</span>
+                        <span class="pill pill-memory" id="memoryIndicator">M:0</span>
+                    </div>
+                </div>
+                <div class="expression" id="expression"></div>
+                <div class="result" id="display">0</div>
+            </div>
+
+            <div class="buttons">
+                <button class="special" onclick="clearAll()">AC</button>
+                <button class="special" onclick="clearEntry()">CE</button>
+                <button class="special" onclick="deleteLast()">⌫</button>
+                <button class="mode" onclick="toggleScientificPanel()" id="scienceToggle">Advanced</button>
+
+                <button class="special" onclick="appendToDisplay('(')">(</button>
+                <button class="special" onclick="appendToDisplay(')')">)</button>
+                <button class="operator" onclick="appendToDisplay('÷')">÷</button>
+                <button class="operator" onclick="appendToDisplay('×')">×</button>
+
+                <button class="number" onclick="appendToDisplay('7')">7</button>
+                <button class="number" onclick="appendToDisplay('8')">8</button>
+                <button class="number" onclick="appendToDisplay('9')">9</button>
+                <button class="operator" onclick="appendToDisplay('−')">−</button>
+
+                <button class="number" onclick="appendToDisplay('4')">4</button>
+                <button class="number" onclick="appendToDisplay('5')">5</button>
+                <button class="number" onclick="appendToDisplay('6')">6</button>
+                <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+                <button class="number" onclick="appendToDisplay('1')">1</button>
+                <button class="number" onclick="appendToDisplay('2')">2</button>
+                <button class="number" onclick="appendToDisplay('3')">3</button>
+                <button class="special" onclick="appendToDisplay('%')">%</button>
+
+                <button class="scientific zero" onclick="appendToDisplay('0')">0</button>
+                <button class="scientific" onclick="appendToDisplay('.')">.</button>
+                <button class="equals wide" onclick="calculate()">=</button>
+            </div>
+
+            <div class="scientific-panel" id="scientificPanel" hidden>
+                <div class="scientific-grid">
+                    <button class="scientific" onclick="appendFunction('sin')">sin</button>
+                    <button class="scientific" onclick="appendFunction('cos')">cos</button>
+                    <button class="scientific" onclick="appendFunction('tan')">tan</button>
+                    <button class="scientific" onclick="appendFunction('asin')">asin</button>
+                    <button class="scientific" onclick="appendFunction('acos')">acos</button>
+                    <button class="scientific" onclick="appendFunction('atan')">atan</button>
+
+                    <button class="scientific" onclick="appendFunction('log')">log</button>
+                    <button class="scientific" onclick="appendFunction('ln')">ln</button>
+                    <button class="scientific" onclick="appendFunction('exp')">exp</button>
+                    <button class="scientific" onclick="appendFunction('sqrt')">√</button>
+                    <button class="scientific" onclick="appendFunction('cbrt')">∛</button>
+                    <button class="scientific" onclick="appendToDisplay('^')">x^y</button>
+
+                    <button class="scientific" onclick="appendFunction('pow2')">x²</button>
+                    <button class="scientific" onclick="appendFunction('pow3')">x³</button>
+                    <button class="scientific" onclick="appendFunction('inv')">1/x</button>
+                    <button class="scientific" onclick="appendFunction('fact')">x!</button>
+                    <button class="scientific" onclick="appendToDisplay('PI')">π</button>
+                    <button class="scientific" onclick="appendToDisplay('E')">e</button>
+
+                    <button class="memory" onclick="memoryClear()">MC</button>
+                    <button class="memory" onclick="memoryRecall()">MR</button>
+                    <button class="memory" onclick="memoryAdd()">M+</button>
+                    <button class="memory" onclick="memorySubtract()">M-</button>
+                    <button class="memory" onclick="appendToDisplay('ANS')">Ans</button>
+                    <button class="scientific" onclick="appendToDisplay('%')">%</button>
+
+                    <button class="scientific" onclick="appendFunction('abs')">abs</button>
+                    <button class="scientific" onclick="appendFunction('pow10')">10^x</button>
+                    <button class="mode" onclick="toggleAngleMode()">DEG/RAD</button>
+                    <button class="special" onclick="clearAll()">Clear all</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
